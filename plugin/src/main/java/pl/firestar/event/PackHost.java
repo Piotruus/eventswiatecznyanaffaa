@@ -1,7 +1,6 @@
 package pl.firestar.event;
 
 import com.sun.net.httpserver.HttpServer;
-import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -26,11 +25,11 @@ public final class PackHost implements Listener {
 
     public PackHost(FireStarEvent plugin) { this.plugin = plugin; }
 
-    public boolean ready() { return url != null && hash != null; }
+    public boolean ready() { return url != null; }
 
     public void start() {
         var cfg = plugin.getConfig();
-        if (!cfg.getBoolean("resourcepack.wlaczone", true)) return;
+        if (!cfg.getBoolean("resourcepack.wlaczone", true) || !cfg.getBoolean("resourcepack.wysylaj", true)) return;
         try {
             File out = new File(plugin.getDataFolder(), "FireStarEvent-ResourcePack.zip");
             plugin.getDataFolder().mkdirs();
@@ -40,7 +39,7 @@ public final class PackHost implements Listener {
             byte[] data = Files.readAllBytes(out.toPath());
             hash = MessageDigest.getInstance("SHA-1").digest(data);
             String custom = cfg.getString("resourcepack.url", "");
-            if (!custom.isBlank()) { url = custom; return; }
+            if (!custom.isBlank()) { url = custom; hash = null; return; }
             String host = cfg.getString("resourcepack.adres", "");
             if (host.isBlank()) host = plugin.getServer().getIp();
             if (host == null || host.isBlank()) {
@@ -62,11 +61,12 @@ public final class PackHost implements Listener {
             plugin.getLogger().warning("Nie udało się uruchomić hostingu paczki: " + e.getMessage());
         }
     }
+
     public void stop() { if (http != null) { http.stop(0); http = null; } }
 
     public void send(Player p) {
         if (!ready()) return;
-        Component prompt = Txt.c(plugin.getConfig().getString("resourcepack.komunikat", ""));
+        String prompt = org.bukkit.ChatColor.translateAlternateColorCodes('&', plugin.getConfig().getString("resourcepack.komunikat", ""));
         p.addResourcePack(PACK_ID, url, hash, prompt, plugin.getConfig().getBoolean("resourcepack.wymus", true));
     }
 
