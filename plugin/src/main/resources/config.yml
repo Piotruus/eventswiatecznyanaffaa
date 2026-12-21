@@ -1,0 +1,179 @@
+# ============================================================
+#  FIRESTAR.PL – Event świąteczny | konfiguracja
+#  Kolory: &a &c &l ... oraz &#RRGGBB. Zmiany zrobione w panelu
+#  administracyjnym (/event admin) zapisują się tutaj automatycznie.
+# ============================================================
+swiat: eventswiateczny            # nazwa świata eventowego (MultiverseCore)
+
+obrot-modeli: 180                 # jeśli moby/skrzynie stoją tyłem, ustaw 0
+
+ranga-santa:
+  grupa: santa                    # nazwa grupy w LuckPerms
+  mnoznik-sniezek: 3.0            # mnożnik dropu śnieżek dla rangi SANTA
+
+sniezki:
+  wlaczone: true                  # własny drop śnieżek z bloków śniegu (wyłącz, jeśli masz już taki w innym pluginie)
+  bloki: [SNOW_BLOCK, SNOW]
+  min: 1
+  max: 3
+
+waluta:
+  tryb: PRZEDMIOT                 # PRZEDMIOT = fizyczny przedmiot w ekwipunku | WIRTUALNY = saldo na koncie
+  nazwa: "&6&lPiernik"
+  opis:
+    - "&7Świąteczna waluta eventu."
+    - "&7Wypada z mobów eventowych."
+    - "&7Służy do otwierania skrzynek i ulepszeń."
+
+resourcepack:
+  wlaczone: true
+  url: ""                         # jeśli pusty – plugin hostuje paczkę sam (wbudowany serwer HTTP)
+  adres: ""                       # publiczny adres/IP serwera (wymagany przy wbudowanym hostingu)
+  port: 8123                      # port wbudowanego hostingu paczki (otwórz go w firewallu)
+  wymus: true
+  opoznienie-ticki: 40
+  komunikat: "&aPobierz paczkę zasobów eventu świątecznego &c&lFIRESTAR.PL"
+
+ogloszenia:
+  prog-rzadkiej-nagrody: 5.0      # nagrody z szansą <= X% są ogłaszane na świecie eventowym
+
+skrzynki:
+  slodyczy:
+    nazwa: "&d&lSkrzynka Słodyczy"
+    opis:
+      - "&7Pełna lukru i niespodzianek!"
+      - "&7W środku czeka słodka nagroda."
+    cena: 200                     # koszt otwarcia w Piernikach
+    skala: 1.25
+    hologram:
+      - "&d&lSKRZYNKA SŁODYCZY"
+      - "&7Koszt: &e{koszt} Pierników"
+      - "&aKliknij PPM, aby otworzyć"
+    hologram-podglad:
+      - "&d&lSKRZYNKA SŁODYCZY"
+      - "&7Podgląd nagród"
+      - "&eKliknij PPM"
+  mikolaj:
+    nazwa: "&c&lSkrzynia Mikołaja"
+    opis:
+      - "&7Prezent prosto od Mikołaja!"
+      - "&7Najcenniejsze świąteczne nagrody."
+    cena: 4                       # koszt otwarcia w Skrzynkach Słodyczy
+    skala: 1.25
+    hologram:
+      - "&c&lSKRZYNIA MIKOŁAJA"
+      - "&7Koszt: &d{koszt}x Skrzynka Słodyczy"
+      - "&aKliknij PPM, aby otworzyć"
+    hologram-podglad:
+      - "&c&lSKRZYNIA MIKOŁAJA"
+      - "&7Podgląd nagród"
+      - "&eKliknij PPM"
+
+moby:
+  elf:
+    nazwa: "&a&lElf Pomocnik"
+    model: elf                    # elf | reindeer | snowman
+    baza: ZOMBIE                  # typ moba odpowiadający za hitbox i AI
+    hp: 40.0
+    obrazenia: 4.0
+    predkosc: 0.26
+    skala-modelu: 0.9
+    skala-hitboxa: 0.8
+    drop-pierniki: {min: 3, max: 6}
+    drop-sniezki: {min: 0, max: 0}
+    respawn: 30
+  renifer:
+    nazwa: "&6&lRenifer"
+    model: reindeer
+    baza: ZOGLIN
+    hp: 70.0
+    obrazenia: 6.0
+    predkosc: 0.30
+    skala-modelu: 0.85
+    skala-hitboxa: 0.9
+    drop-pierniki: {min: 5, max: 10}
+    drop-sniezki: {min: 0, max: 0}
+    respawn: 45
+  balwanek:
+    nazwa: "&b&lBałwanek"
+    model: snowman
+    baza: ZOMBIE
+    hp: 55.0
+    obrazenia: 5.0
+    predkosc: 0.22
+    skala-modelu: 1.15
+    skala-hitboxa: 1.0
+    drop-pierniki: {min: 4, max: 8}
+    drop-sniezki: {min: 1, max: 3}
+    respawn: 40
+naglowek-moba:                    # {nazwa} {hp} {maxhp} {pasek}
+  - "{nazwa}"
+  - "&c❤ &f{hp}&7/&f{maxhp}"
+  - "{pasek}"
+
+ulepszenia:
+  szybkosc:
+    nazwa: "&b&lSzybkość Elfa"
+    opis:
+      - "&7Zwiększa prędkość poruszania się"
+      - "&7na świecie eventowym."
+    koszty: [100, 250, 500, 900, 1500]   # koszt każdego kolejnego poziomu (liczba wpisów = maksymalny poziom)
+    bonusy: [5, 10, 15, 20, 30]          # bonus w % do prędkości
+  drop:
+    nazwa: "&6&lMistrz Pierników"
+    opis:
+      - "&7Zwiększa ilość Pierników"
+      - "&7zdobywanych z mobów eventowych."
+    koszty: [150, 350, 700, 1200, 2000]
+    bonusy: [10, 20, 35, 50, 75]         # bonus w % do dropu Pierników
+
+gui:
+  tytul-slodyczy: "&d&lSkrzynka Słodyczy"
+  tytul-mikolaj: "&c&lSkrzynia Mikołaja"
+  tytul-podglad: "&f&lPodgląd: "
+  tytul-ulepszenia: "&a&lUlepszenia Eventowe"
+  tytul-admin: "&a&lPanel Eventu"
+  przycisk-otworz: "&a&lOTWÓRZ SKRZYNKĘ"
+  przycisk-podglad: "&e&lPODGLĄD NAGRÓD"
+  przycisk-kup-przedmiot: "&6&lWYMIEŃ NA PRZEDMIOT"
+  przycisk-zamknij: "&c&lZAMKNIJ"
+  przycisk-wstecz: "&e&lWSTECZ"
+
+wiadomosci:
+  prefix: "&c&lFIRESTAR&f.&c&lPL &8» "
+  brak-uprawnien: "&cNie masz uprawnień do tej komendy."
+  tylko-gracz: "&cTa komenda jest dostępna tylko dla graczy."
+  przeladowano: "&aKonfiguracja została przeładowana."
+  event-start: "&aEvent świąteczny został &lURUCHOMIONY&a! Moby pojawiły się na świecie eventowym."
+  event-stop: "&cEvent świąteczny został &lZATRZYMANY&c."
+  event-juz: "&eEvent już trwa."
+  event-nie: "&eEvent nie jest uruchomiony."
+  brak-swiata: "&cŚwiat eventowy &f{swiat} &cnie istnieje lub nie jest załadowany."
+  nie-stac: "&cNie masz wystarczająco Pierników! Potrzebujesz &e{koszt}&c, masz &e{masz}&c."
+  nie-stac-skrzynek: "&cPotrzebujesz &d{koszt}x Skrzynka Słodyczy&c, masz &d{masz}&c."
+  skrzynka-pusta: "&cTa skrzynka nie ma jeszcze skonfigurowanych nagród."
+  nagroda: "&aWylosowano: &f{nagroda}&a!"
+  nagroda-rzadka: "&6&l★ &e{gracz} &7wylosował &f{nagroda} &7ze skrzynki {skrzynka}&7!"
+  pierniki-zdobyte: "&6+{ilosc} Pierników"
+  ulepszenie-kupione: "&aKupiono ulepszenie &f{nazwa} &ana poziom &e{poziom}&a!"
+  ulepszenie-max: "&cTo ulepszenie ma już maksymalny poziom."
+  ulepszenie-swiat: "&7Bonusy ulepszeń działają tylko na świecie &f{swiat}&7."
+  skrzynka-postawiona: "&aPostawiono skrzynkę &f#{id}&a."
+  skrzynka-usunieta: "&aUsunięto skrzynkę &f#{id}&a."
+  skrzynka-brak: "&cNie ma żadnej skrzynki w pobliżu (do 8 bloków)."
+  podglad-postawiony: "&aPostawiono skrzynkę podglądową &f#{id}&a."
+  podglad-usuniety: "&aUsunięto skrzynkę podglądową &f#{id}&a."
+  holo-zmienione: "&aZmieniono linię &f{linia} &ahologramu skrzynki &f#{id}&a."
+  spawn-dodany: "&aDodano miejsce spawnu &f#{id} &amoba &f{mob}&a."
+  spawn-usuniety: "&aUsunięto miejsce spawnu &f#{id}&a."
+  spawn-brak: "&cNie ma takiego miejsca spawnu."
+  mob-nieznany: "&cNieznany mob. Dostępne: &f{lista}"
+  gracz-brak: "&cNie znaleziono gracza online o takim nicku."
+  pierniki-stan: "&7Gracz &f{gracz} &7ma &e{ilosc} &7Pierników."
+  pierniki-dodano: "&aDodano &e{ilosc} &aPierników graczowi &f{gracz}&a."
+  pierniki-zabrano: "&aZabrano &e{ilosc} &aPierników graczowi &f{gracz}&a."
+  pierniki-ustawiono: "&aUstawiono &e{ilosc} &aPierników graczowi &f{gracz}&a."
+  paczka-wyslana: "&aWysłano paczkę zasobów."
+  paczka-brak: "&cHosting paczki jest wyłączony lub nie skonfigurowano adresu."
+  zla-liczba: "&cPodaj poprawną liczbę."
+  uzycie: "&cUżycie: &f{uzycie}"

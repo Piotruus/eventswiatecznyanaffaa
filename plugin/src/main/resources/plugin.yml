@@ -1,0 +1,22 @@
+name: FireStarEvent
+version: '${project.version}'
+main: pl.firestar.event.FireStarEvent
+api-version: '1.21'
+author: FIRESTAR.PL
+description: Profesjonalny event swiateczny FIRESTAR.PL - moby, Pierniki, skrzynki, ulepszenia
+softdepend: [LuckPerms, Multiverse-Core]
+commands:
+  event:
+    description: Zarzadzanie eventem swiatecznym
+    aliases: [fsevent, swieta]
+    usage: /event pomoc
+permissions:
+  firestar.event.admin:
+    description: Pelny dostep administracyjny do eventu
+    default: op
+  firestar.event.ulepszenia:
+    description: Dostep do GUI ulepszen
+    default: true
+  firestar.event.uzywaj:
+    description: Uzywanie skrzynek i podgladu
+    default: true

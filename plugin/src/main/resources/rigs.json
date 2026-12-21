@@ -1,0 +1,164 @@
+{
+ "elf": {
+  "height": 28,
+  "parts": [
+   {
+    "model": "elf_body",
+    "pivot": [
+     8,
+     0,
+     8
+    ],
+    "anim": "none"
+   },
+   {
+    "model": "elf_head",
+    "pivot": [
+     8,
+     11,
+     8
+    ],
+    "anim": "none"
+   },
+   {
+    "model": "elf_arm_a",
+    "pivot": [
+     4,
+     11,
+     8
+    ],
+    "anim": "armx",
+    "amp": 35,
+    "phase": 1
+   },
+   {
+    "model": "elf_arm_b",
+    "pivot": [
+     12,
+     11,
+     8
+    ],
+    "anim": "armx",
+    "amp": 35,
+    "phase": -1
+   },
+   {
+    "model": "elf_leg_a",
+    "pivot": [
+     6.5,
+     5,
+     8
+    ],
+    "anim": "legx",
+    "amp": 35,
+    "phase": 1
+   },
+   {
+    "model": "elf_leg_b",
+    "pivot": [
+     9.5,
+     5,
+     8
+    ],
+    "anim": "legx",
+    "amp": 35,
+    "phase": -1
+   }
+  ]
+ },
+ "reindeer": {
+  "height": 32,
+  "parts": [
+   {
+    "model": "reindeer_body",
+    "pivot": [
+     8,
+     0,
+     8
+    ],
+    "anim": "bob"
+   },
+   {
+    "model": "reindeer_leg_bl",
+    "pivot": [
+     5.5,
+     9,
+     3.5
+    ],
+    "anim": "legx",
+    "amp": 32,
+    "phase": 1
+   },
+   {
+    "model": "reindeer_leg_br",
+    "pivot": [
+     10.5,
+     9,
+     3.5
+    ],
+    "anim": "legx",
+    "amp": 32,
+    "phase": -1
+   },
+   {
+    "model": "reindeer_leg_fl",
+    "pivot": [
+     5.5,
+     9,
+     12.5
+    ],
+    "anim": "legx",
+    "amp": 32,
+    "phase": -1
+   },
+   {
+    "model": "reindeer_leg_fr",
+    "pivot": [
+     10.5,
+     9,
+     12.5
+    ],
+    "anim": "legx",
+    "amp": 32,
+    "phase": 1
+   }
+  ]
+ },
+ "snowman": {
+  "height": 27,
+  "parts": [
+   {
+    "model": "snowman_body",
+    "pivot": [
+     8,
+     0,
+     8
+    ],
+    "anim": "wobble",
+    "amp": 5
+   },
+   {
+    "model": "snowman_arm_a",
+    "pivot": [
+     4,
+     12,
+     8
+    ],
+    "anim": "armz",
+    "amp": 25,
+    "phase": 1
+   },
+   {
+    "model": "snowman_arm_b",
+    "pivot": [
+     12,
+     12,
+     8
+    ],
+    "anim": "armz",
+    "amp": 25,
+    "phase": -1
+   }
+  ]
+ }
+}
