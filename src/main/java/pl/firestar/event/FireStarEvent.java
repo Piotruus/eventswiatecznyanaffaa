@@ -25,6 +25,7 @@ public final class FireStarEvent extends JavaPlugin {
     public ChestManager chests;
     public MobManager mobs;
     public PackHost pack;
+    public ElfNpc elves;
 
     private boolean running;
     private boolean lpPresent;
@@ -50,12 +51,14 @@ public final class FireStarEvent extends JavaPlugin {
         upgrades = new Upgrades(this);
         chests = new ChestManager(this);
         mobs = new MobManager(this);
+        elves = new ElfNpc(this);
         pack = new PackHost(this);
 
         var pm = getServer().getPluginManager();
         pm.registerEvents(upgrades, this);
         pm.registerEvents(chests, this);
         pm.registerEvents(mobs, this);
+        pm.registerEvents(elves, this);
         pm.registerEvents(pack, this);
         pm.registerEvents(new SnowListener(this), this);
         pm.registerEvents(new Menus.Listener(), this);
@@ -67,6 +70,7 @@ public final class FireStarEvent extends JavaPlugin {
         pack.start();
         chests.start();
         mobs.start();
+        elves.start();
         upgrades.refreshAll();
         getServer().getScheduler().runTaskTimer(this, store::save, 1200L, 1200L);
         getLogger().info("FireStarEvent włączony. Event " + (running ? "TRWA" : "zatrzymany") + ".");
@@ -75,6 +79,7 @@ public final class FireStarEvent extends JavaPlugin {
     @Override public void onDisable() {
         if (chests != null) { chests.flushAll(); chests.removeEntities(); }
         if (mobs != null) mobs.removeAll();
+        if (elves != null) elves.removeEntities();
         if (upgrades != null) upgrades.removeAll();
         if (pack != null) pack.stop();
         if (store != null) store.save();
@@ -87,6 +92,7 @@ public final class FireStarEvent extends JavaPlugin {
         reloadConfig();
         chests.refreshAll();
         mobs.respawnAll();
+        elves.removeEntities();
         upgrades.refreshAll();
     }
 

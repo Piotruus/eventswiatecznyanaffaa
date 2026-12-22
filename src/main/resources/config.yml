@@ -37,6 +37,14 @@ resourcepack:
   opoznienie-ticki: 40
   komunikat: "&aPobierz paczkę zasobów eventu świątecznego &c&lFIRESTAR.PL"
 
+elf-wymiana:                      # elf stawiany komendą /event elf postaw
+  skala: 1.0
+  zasieg: 12                      # z ilu bloków elf zaczyna patrzeć na gracza
+  hologram:
+    - "&a&l❄ Elf Pierniczek &a&l❄"
+    - "&7Wymiana skrzyń"
+    - "&e&lKliknij, aby wymienić"
+
 ogloszenia:
   prog-rzadkiej-nagrody: 5.0      # nagrody z szansą <= X% są ogłaszane na świecie eventowym
 
@@ -153,6 +161,9 @@ gui:
   przycisk-wstecz: "&e&lWSTECZ"
 
 wiadomosci:
+  elf-postawiony: "&aPostawiono elfa od wymiany."
+  elf-usuniety: "&aUsunięto elfa."
+  elf-brak: "&cNie ma elfa w pobliżu (do 6 bloków)."
   skrzynia-wymagana: "&cAby otworzyć, musisz mieć w eq: &f{nazwa}&c. Wymienisz ją pod &e/event wymiana&c."
   skrzynia-zajeta: "&eSkrzynia właśnie się otwiera, poczekaj chwilę."
   prefix: "&c&lFIRESTAR&f.&c&lPL &8» "

@@ -70,6 +70,12 @@ public final class EventCommand implements CommandExecutor, TabCompleter {
             case "spawn" -> spawn(s, a);
             case "mob" -> mob(s, a);
             case "skrzynka" -> chest(s, a);
+            case "elf" -> {
+                if (!(s instanceof Player p)) pl.msg(s, "tylko-gracz");
+                else if (a.length >= 2 && a[1].equalsIgnoreCase("postaw")) { pl.elves.add(p.getLocation()); pl.msg(s, "elf-postawiony"); }
+                else if (a.length >= 2 && a[1].equalsIgnoreCase("usun")) pl.msg(s, pl.elves.removeNearest(p.getLocation()) ? "elf-usuniety" : "elf-brak");
+                else use(s, "/event elf <postaw|usun>");
+            }
             case "podglad" -> preview(s, a);
             case "pierniki" -> money(s, a);
             case "ulepszenia" -> {
@@ -208,6 +214,7 @@ public final class EventCommand implements CommandExecutor, TabCompleter {
                 "&e/event pierniki dac|zabierz|ustaw|stan &7– waluta",
                 "&e/event ulepszenia &7– ulepszenia",
                 "&e/event wymiana &7– wymiana Pierników na skrzynki",
+                "&e/event elf postaw|usun &7– elf od wymiany",
                 "&e/event paczka &7– pobierz ponownie resource pack"}) s.sendMessage(Txt.c(l));
     }
 
@@ -216,12 +223,13 @@ public final class EventCommand implements CommandExecutor, TabCompleter {
         List<String> o = new ArrayList<>();
         if (a.length == 1) {
             o.addAll(List.of("wymiana", "ulepszenia", "paczka", "pomoc"));
-            if (admin) o.addAll(List.of("start", "stop", "admin", "reload", "spawn", "mob", "skrzynka", "podglad", "pierniki"));
+            if (admin) o.addAll(List.of("start", "stop", "admin", "reload", "spawn", "mob", "skrzynka", "podglad", "pierniki", "elf"));
         } else if (admin && a.length == 2) {
             switch (a[0].toLowerCase()) {
                 case "spawn" -> o.addAll(List.of("dodaj", "usun", "lista"));
                 case "mob" -> o.addAll(List.of("lista", "info", "ustaw", "respawn"));
                 case "skrzynka" -> o.addAll(List.of("postaw", "usun", "lista", "holo", "dac"));
+                case "elf" -> o.addAll(List.of("postaw", "usun"));
                 case "podglad" -> o.addAll(List.of("slodyczy", "mikolaj", "usun"));
                 case "pierniki" -> o.addAll(List.of("dac", "zabierz", "ustaw", "stan"));
                 default -> {}

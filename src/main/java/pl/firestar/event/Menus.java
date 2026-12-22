@@ -40,9 +40,10 @@ public final class Menus {
         }
         if (!pl.getConfig().getBoolean("resourcepack.wlaczone", true)) return Txt.c(text);
         String g = glyphs.getOrDefault(bg, "");
-        // -8 px do krawędzi, tło (177 px), powrót -169 px do pozycji tytułu
+        // grafiki mają napis w sobie – bez tekstu tytułu
+        if (bg.equals("bg_candy_6") || bg.equals("bg_santa_6") || bg.equals("bg_exchange_3")) text = "";
         return Component.text()
-                .append(Component.text("\uF808" + g + "\uF880\uF820\uF808\uF801").font(FONT).color(NamedTextColor.WHITE))
+                .append(Component.text(g).font(FONT).color(NamedTextColor.WHITE))
                 .append(Txt.c(text)).build();
     }
 
@@ -101,7 +102,7 @@ public final class Menus {
 
     // ==================== WYMIANA ====================
     public static final class Exchange extends Menu {
-        Exchange(FireStarEvent pl, Player p) { super(pl, p, 3, "bg_green", pl.getConfig().getString("gui.tytul-wymiana", "&a&lWymiana Skrzynek")); }
+        Exchange(FireStarEvent pl, Player p) { super(pl, p, 3, "bg_exchange", pl.getConfig().getString("gui.tytul-wymiana", "&a&lWymiana Skrzynek")); }
         private int candy() { return pl.items.count(p.getInventory(), ChestType.CANDY.itemId); }
         @Override void render() {
             inv.clear();
